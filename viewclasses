@@ -1,0 +1,70 @@
+<?php
+include("header.php");
+include("config.php");
+
+if (isset($_GET["delete_id"])) {
+  $id = $_GET["delete_id"];
+  $delete_query = "DELETE FROM `users` WHERE id=$id";
+  mysqli_query($db, $delete_query);
+}
+
+
+if(isset($_GET["id"])){
+  $id=$_GET["id"];
+  $query = "SELECT * FROM `cooking_class` WHERE categoryid=$id";
+  }
+  else{
+    $query = "SELECT * FROM `cooking_class` ";
+
+  }
+
+
+
+
+$result = mysqli_query($db, $query);
+?>
+<style>
+  .title{
+    color:#5C4033;
+    font-size:20px;
+    font-weight:bold;
+  }
+  </style>
+
+
+<div class="container-xxl py-2">
+  <div class="container d-flex justify-content-center">
+    <div class="row g-5 d-flex justify-content-center">
+      <div class="col-lg- 12 text-center">
+        <p class="fs-5 fw-bold text-primary"></p>
+        <h1 class="display-5">All cooking classes</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row">
+      <?Php
+      while ($row = mysqli_fetch_assoc($result)) {
+      ?>
+        <div class="col-md-3 mb-5 d-flex justify-content-center">
+          <div class="card h-100" style="width:300px;height:580px;">
+            <img src="./Admin/cookingimage/<?php echo $row["image"] ?>" class="card-img-top" alt="..." style="height:200px";>
+            <div class="card-body flex-column">
+              <p style="color:black; font-size:15px;">Title: <?php echo $row["classname"] ?></p>
+              <p style="color:black; font-size:15px;"> <?php echo $row["chefname"] ?></p>
+              <p style="color:black; font-size:15px;"> Duration: <?php echo $row["duration"] ?></p>
+              <p style="color:black; font-size:15px;"> Fees: <?php echo $row["fees"] ?></p>
+              <p style="color:black; font-size:15px;"> Description: <?php echo $row["description"] ?></p>
+              <a href="./enrollment.php?id=<?php echo $row["id"]; ?>" class="btn btn-primary">Book</a>
+            </div>
+          </div>
+        </div>
+      <?php
+      } ?>
+    </div>
+
+
+    <?php
+    include("footer.php");
+    ?>
